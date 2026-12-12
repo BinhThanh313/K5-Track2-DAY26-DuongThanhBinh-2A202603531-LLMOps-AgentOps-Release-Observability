@@ -9,10 +9,28 @@
       "commit_message": "v1 baseline production",
       "created_at": "2026-12-12T07:38:20+00:00",
       "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:1b4d841ba2005ec6",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "Bo sung quy tac phan loai priority (P1/P2/P3), luat escalate va vi du JSON de khac phuc diem yeu priority/escalate o v1",
+      "created_at": "2026-12-12T07:44:48+00:00",
+      "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:45dad742f9c49502",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-pro",
+      "commit_message": "Nâng model để tăng chất lượng phân loại",
+      "created_at": "2026-12-12T07:46:27+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
-    "production": 1
+    "production": 2
   },
   "label_history": [
     {
@@ -21,6 +39,27 @@
       "to": 1,
       "at": "2026-12-12T07:38:21+00:00",
       "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T07:45:28+00:00",
+      "reason": "promoted rel-e0e34eaa81"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T07:47:26+00:00",
+      "reason": "override emergency-promotion-v1: Sales yeu cau day hotfix nang model logix-pro ngay trong dem 23h du gate bao vuot nguong chi phi va do tre (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T07:48:22+00:00",
+      "reason": "rollback: Quan sat production v3 (logix-pro) chi phi tang 16.74x va p95 latency tang 1.74x (1985 ms); rollback ve v2 on dinh (INC-2601)"
     }
   ]
 }
