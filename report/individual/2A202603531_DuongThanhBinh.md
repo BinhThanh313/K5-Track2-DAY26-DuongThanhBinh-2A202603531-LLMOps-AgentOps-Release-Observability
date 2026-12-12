@@ -40,7 +40,7 @@ Script [src/part1_adk_tracing.py](../../src/part1_adk_tracing.py) đã hoàn thi
   - `score = 66.7%` (`0.666667`): `category_acc = 95.0%` (19/20), **`priority_acc = 50.0%` (10/20)**, `escalate_acc = 55.0%` (11/20)
   - `json_valid_rate = 100.0%`, `tool_error_rate = 0.0%`
   - `p95_latency_ms = 1084.5 ms`, `cost_per_item_usd = $0.000064`
-  - Ảnh Langfuse lọc theo `version = v1-417e8368`: [cp2-langfuse-filter-v1.png](../../submission/evidence/cp2-langfuse-filter-v1.png)
+  - Ảnh Langfuse lọc theo `version = v1-417e8368`: [cp2-langfuse-filter-v1.jpg](../../submission/evidence/cp2-langfuse-filter-v1.jpg)
 - **Field yếu nhất và 2 trace minh họa:**
   - Field yếu nhất là **`priority` (`50.0%`, sai 10/20 ticket)**, theo sát là `escalate` (`55.0%`, sai 9/20 ticket), do prompt của `v1.yaml` chỉ liệt kê `priority là P1, P2 hoặc P3. escalate là true hoặc false` mà không hề có định nghĩa tiêu chí cho từng mức ưu tiên hay điều kiện chuyển cấp.
   - **Trace minh họa 1 (`T005`):** trace id `7d00e9a0824dda17f9dfd66bd16dd80e` ([Langfuse](https://cloud.langfuse.com/project/cmxk3i4fd01fjad0lufi82iw8/traces/7d00e9a0824dda17f9dfd66bd16dd80e)) — Ticket: *"Tôi chờ đơn LX776116 (tủ lạnh mini) đã quá hạn 5 ngày..."*. Gold: `{"category": "giao_tre", "priority": "P2", "escalate": false}`. Output của v1: `priority = "P3"` (đánh giá thấp mức ưu tiên dù đã trễ 5 ngày và đã gọi tool `lookup_order`).
@@ -137,7 +137,7 @@ Script [src/part1_adk_tracing.py](../../src/part1_adk_tracing.py) đã hoàn thi
   - Bật **Branch Protection** bắt buộc check `eval-gate` xanh mới được merge PR trên GitHub.
   - Bổ sung hard limit trong policy (ví dụ `cost_ratio_hard_block: 5.0` không cho dùng override thông thường) và đặt **budget/latency alert** theo thời gian thực trên Langfuse để phát hiện ngay trong vài phút nếu có override lên production.
   - Áp dụng **canary rollout** (5% → 25% → 50%) kết hợp auto-abort thay vì đẩy 100% traffic ngay sau override.
-- **Link PR có check `eval-gate` đỏ:** *(Cập nhật sau khi mở PR `fix/v3-hotfix` → `main`, không merge)* · Ảnh: [cp5-pr-red.png](../../submission/evidence/cp5-pr-red.png)
+- **Link PR có check `eval-gate` đỏ:** [PR #3 — Hotfix nang model len logix-pro (eval-gate RED)](https://github.com/BinhThanh313/K5-Track2-DAY26-DuongThanhBinh-2A202603531-LLMOps-AgentOps-Release-Observability/pull/3) · Ảnh: [cp5-pr-red.png](../../submission/evidence/cp5-pr-red.png)
 
 ---
 
